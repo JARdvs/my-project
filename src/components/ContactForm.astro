@@ -1,0 +1,45 @@
+---
+import { useState } from "alpinejs";
+---
+
+<section id="contact" class="py-16 bg-white text-gray-800">
+  <div class="max-w-lg mx-auto">
+    <h2 class="text-3xl font-bold mb-6 text-center">Contáctame</h2>
+    <form
+      x-data="{ name: '', email: '', message: '' }"
+      @submit.prevent="sendForm"
+    >
+      <input
+        type="text"
+        x-model="name"
+        placeholder="Tu nombre"
+        class="w-full p-3 mb-4 border rounded"
+      />
+      <input
+        type="email"
+        x-model="email"
+        placeholder="Tu correo"
+        class="w-full p-3 mb-4 border rounded"
+      />
+      <textarea
+        x-model="message"
+        placeholder="Tu mensaje"
+        class="w-full p-3 mb-4 border rounded"></textarea>
+      <button
+        type="submit"
+        class="w-full bg-purple-700 text-white py-3 rounded hover:bg-purple-800 transition"
+      >
+        Enviar
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  async function sendForm() {
+    const { data, error } = await supabase
+      .from("contact")
+      .insert([{ name: this.name, email: this.email, message: this.message }]);
+    if (!error) alert("Mensaje enviado con éxito 🚀");
+  }
+</script>
